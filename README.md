@@ -35,6 +35,9 @@ As such, I will leave this repo open in case users want to report new devices, b
 Overall, updates on this repo will inevitably slow down, as the main audio work is done. In particular, I will no longer publish precompiled kernels after the 7.2.15 EOL, as Fedora is about to start shipping the official 7.3+ kernel release (which includes the AW88399 HDA driver enabled, see [here](https://bugzilla.redhat.com/show_bug.cgi?id=2537033), [here](https://gitlab.com/cki-project/kernel-ark/-/merge_requests/4756), and [here](https://gitlab.com/cki-project/kernel-ark/-/commit/3bc75d23b588ab82e472ec21b2d0a499d85cce28)).
 With ~1000 total downloads by ~30 dedicated users (most of whom relied on the automated script), I'm more than happy with how this repo's Actions pipeline has served its purpose ([see here for some stats](https://tooomm.github.io/github-release-stats/?username=marco-giunta&repository=legion-pro7-gen10-audio)).
 
+> [!NOTE]
+> 7.4 and 7.5 will contain several bugfixes I sent after this repo was "closed" (nothing major, but still). I am also working on reworks and clean-ups to the Awinic codebase, hopefully to be shipped between 7.5 and 7.6. Therefore, the patches in this repo are kind of deprecated; please refer to the current upstream if needed.
+
 ### 7.3+ FAQ
 
 #### I installed my distro's stock kernel 7.3+ package but audio is still broken.
@@ -57,15 +60,13 @@ If you can't wait for the 7.4 release around December 2026, you can keep compili
 
 #### What about the keyboard backlight controls extra patch?
 
-I will try to get the HID driver upstream for 7.5. In the meantime, you can compile a patched kernel using the latest WIP patch from [patches/extras/](/patches/extras/). Alternatively, you can look into compiling a dkms module (under Fedora it should be possible to configure an akmods module as well, which would automate e.g. MOK-SB signing). I won't look into covering this myself, as I'd rather invest my time and energy in the upstreaming process, to make it reach everyone OOTB. Still, if you get this working, feel free to share any relevant documentation or code (open an issue or a PR and I'll add a link to your repo).
+Other people are developing a similar driver and partially reworking the Lenovo kernel codebase (see [here](https://lore.kernel.org/platform-driver-x86/763d672c-0d4b-81ac-2d51-72e29fde8a14@linux.intel.com/T/#mbb6f3f270dadfa228f07fcf362a678947b188266) and [here](https://lore.kernel.org/platform-driver-x86/20261121033322.974635-1-dcemin@nvidia.com/T/#t)). I provided some feedback on the kernel mailing lists regarding certain implementation details, but overall the `hid-lenovo-legion` driver's submission is no longer my responsibility, so to speak (which makes me happy, since I don't really have enough time for that). The Legion backlight driver should be in 7.5, and it will support some extra features, such as intermediate brightness levels (i.e. 9 steps via software slider instead of the 3 you get with Fn+Up/Down).
 
-Either way, I will post updates here until the driver is merged upstream.
-
-*Note:* the WIP driver is already feature-complete and safe to use. The reason I have yet to submit (or to call it v1 instead of WIP) is simply that I'm working on improving the code quality; it's just a matter of being prepared for upstream review. The final version will also feature some accompanying QOL fixes for `ideapad-laptop` (again, not particularly relevant for the user, but quite meaningful for development purposes).
+In the meantime, please use the latest patches from the KML threads (you can also compile a dkms module/custom kernel with my original implementation, which works fine but is deprecated).
 
 ----
 
-## Pre-7.3+ Readme
+## Pre-7.3 Readme
 
 > [!NOTE]
 > **The AW88399 HDA side codec driver has been [merged into the Linux kernel](https://github.com/torvalds/linux/commit/e5c91aac491def6ab3f90c4cc246e3fcb0f8f058) and [is now shipping starting with 7.3-rc1](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/diff/sound/hda/codecs/side-codecs/aw88399_hda.c?id=v7.3-rc1&id2=v7.2).** Once the 7.3 kernel reaches your distribution, you will only need the firmware file installed, no custom kernel required. Until then, this repository will continue to provide patched kernels for 7.1 and 7.2. See [the upstream tracking issue](https://github.com/nadimkobeissi/16iax10h-linux-sound-saga/issues/65) and the [upstream folder](/upstream/) for historical info about the upstream submission.
